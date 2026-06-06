@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@source "../app/**/*.{js,jsx,ts,tsx}";
+@source "../components/**/*.{js,jsx,ts,tsx}";
+@source "../lib/**/*.{js,jsx,ts,tsx}";
+@source "../utils/**/*.{js,jsx,ts,tsx}";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: #004d40;
+  --color-brand-dark: #00352c;
+  --color-brand-light: #00695c;
+  --color-mint: #e0f2f1;
+  --color-mint-dark: #b2dfdb;
+  --color-surface: #ffffff;
+  --color-page: #f5f5f5;
+  --color-foreground: #1a1a2e;
+  --color-muted: #6b7280;
+  --color-gold: #f9a825;
+  --color-success: #2e7d32;
+  --color-warning: #f57c00;
+  --color-danger: #c62828;
+  --font-sans: var(--font-poppins), "Poppins", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --brand: #004d40;
+  --brand-dark: #00352c;
+  --brand-light: #00695c;
+  --mint: #e0f2f1;
+  --mint-dark: #b2dfdb;
+  --surface: #ffffff;
+  --page: #f5f5f5;
+  --foreground: #1a1a2e;
+  --muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--page);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 77, 64, 0.1);
+  border: 1px solid rgba(0, 77, 64, 0.06);
+}
+
+.brand-sidebar {
+  background-color: var(--brand);
+  color: #ffffff;
+}
+
+.brand-header {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-light) 100%);
+  color: #ffffff;
+}
+
+.prayer-checkbox {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--brand-light);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.prayer-checkbox:checked {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.prayer-checkbox:checked::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.btn-brand {
+  background-color: var(--brand);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-brand:hover {
+  background-color: var(--brand-dark);
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
 }
